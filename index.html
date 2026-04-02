@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rim’s Magical Puzzle 💖</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      padding: 10px;
+      overflow-x: hidden;
+      animation: pulse 5s infinite;
+    }
+    @keyframes pulse {
+      0% { background-color: #ffe6f0; }
+      50% { background-color: #ffb6c1; }
+      100% { background-color: #ffe6f0; }
+    }
+    h1, h2 {
+      color: #d63384;
+    }
+    iframe {
+      max-width: 100%;
+      width: 100%;
+      height: 500px;
+      border: none;
+    }
+    button {
+      background-color: #d63384;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.1s ease;
+    }
+    button:hover {
+      background-color: #e754aa;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>HII RIMM BE READY.. 🤩😍</h1>
+  <p>Finish the Sudoku… then click the finish button 👇</p>
+
+  <iframe src="https://nine.websudoku.com/?level=1" title="Sudoku Puzzle"></iframe>
+
+  <br><br>
+  <button onclick="showQuestion()">I finished!</button>
+
+  <div id="question" style="display:none; margin-top:20px;">
+    <h2>I need a prom partner in crime... will you be mine? 💃</h2>
+    <button onclick="yes()" id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😅</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    // Show question and scroll to it
+    function showQuestion() {
+      const questionDiv = document.getElementById("question");
+      questionDiv.style.display = "block";
+      questionDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Yes button: GIF + confetti
+    function yes() {
+      document.body.innerHTML = `
+        <h1>WOW 🤩 BE READY FOR PROM😍🤩😍</h1>
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" style="width:300px; margin-top:20px;">
+      `;
+      
+      const colors = ['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93'];
+      const end = Date.now() + 5000;
+
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: Math.random() * 60 + 60,
+          spread: 55,
+          origin: { y: Math.random() },
+          colors: colors
+        });
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+
+    // Super troll No button
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseenter", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transform = "rotate(" + (Math.random()*30-15) + "deg)";
+      setTimeout(() => noBtn.style.transform = "rotate(0deg)", 200);
+    });
+    noBtn.addEventListener("click", () => {
+      for (let i = 0; i < 5; i++) {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+      alert("Oops! 😅 Try again");
+    });
+  </script>
+
+</body>
+</html>
